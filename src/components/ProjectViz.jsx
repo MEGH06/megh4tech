@@ -625,7 +625,6 @@ export default function ProjectViz({ mode, label }) {
   return (
     <div className={styles.wrap}>
       <canvas ref={cv} className={styles.canvas} aria-label={label} role="img" />
-      <span className={styles.tag}>{label}</span>
     </div>
   );
 }
