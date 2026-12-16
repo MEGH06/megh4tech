@@ -1,5 +1,5 @@
 /**
- * Light (paper) is the default; dark is offered, and remembered.
+ * Day (the blue morning) is the default; night is offered, and remembered.
  *
  * index.html applies the stored choice before first paint (an inline script),
  * so there is no flash of the wrong theme. This module only toggles it.
@@ -12,7 +12,7 @@ export const getTheme = () =>
 export function setTheme(next) {
   document.documentElement.setAttribute('data-theme', next);
   document.querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', next === 'light' ? '#f5f2ec' : '#161412');
+    ?.setAttribute('content', next === 'light' ? '#f4f4f5' : '#0e0e10');
   try { localStorage.setItem(KEY, next); } catch { /* private mode */ }
   window.dispatchEvent(new CustomEvent('themechange', { detail: next }));
 }

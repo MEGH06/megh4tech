@@ -12,6 +12,7 @@ import OSS from '../data/oss.json';
 import POSTS from '../data/posts.json';
 import { asset } from '../lib/assets';
 import ProjectViz from './ProjectViz';
+import { Words, CountUp } from './Motion';
 import { PROJECT_RANK, FEATURED } from '../data/rank';
 
 /* -------------------------------------------------------------------------- */
@@ -21,7 +22,7 @@ export function Section({ id, num, title, note, children }) {
     <section className="section wrap" id={id} aria-labelledby={`${id}-title`}>
       <div className="section-head" data-reveal>
         <span className="section-num">{num}</span>
-        <h2 className="section-title" id={`${id}-title`}>{title}</h2>
+        <h2 className="section-title" id={`${id}-title`}><Words text={title} /></h2>
         {note ? <p className="section-note">{note}</p> : null}
       </div>
       <div data-reveal style={{ '--d': '120ms' }}>{children}</div>
@@ -116,7 +117,7 @@ export function Work() {
         {lead.map((p, i) => {
           const award = awardFor(p.title);
           return (
-            <li className={`project${i % 2 ? ' flip' : ''}`} id={`p-${p.id}`} key={p.id}>
+            <li className={`project${i % 2 ? ' flip' : ''}`} id={`p-${p.id}`} key={p.id} data-reveal>
               <div>
                 {p.shot ? (
                   <div className="shot"><img src={asset(p.shot)} alt={`${p.title} screenshot`} loading="lazy" decoding="async" /></div>
@@ -300,12 +301,12 @@ export function Journey() {
       <dl className="stats">
         {SUMMARY.map((s) => (
           <div className="stat" key={s.label}>
-            <dd>{s.value}</dd>
+            <dd><CountUp value={s.value} /></dd>
             <dt>{s.label}</dt>
           </div>
         ))}
         <div className="stat">
-          <dd>{STARTUP_COUNT}</dd>
+          <dd><CountUp value={STARTUP_COUNT} /></dd>
           <dt>Startups</dt>
         </div>
       </dl>

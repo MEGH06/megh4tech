@@ -55,23 +55,23 @@
   <meta name="twitter:image:alt" content="Megh Dave — AI/ML and full stack engineer, Mumbai" />
 
   <!-- Theme Color for Mobile Browsers -->
-  <meta name="theme-color" content="#f5f2ec" />
-  <meta name="msapplication-TileColor" content="#f5f2ec" />
+  <meta name="theme-color" content="#f4f4f5" />
+  <meta name="msapplication-TileColor" content="#f4f4f5" />
 
   <!-- Apply the stored theme before first paint, so there is no flash of the
-       wrong one. Light (paper) is the default. -->
+       wrong one. Day (the blue morning) is the default; night is remembered once chosen. -->
   <script>
     document.documentElement.classList.add('js');
     try {
       if (localStorage.getItem('m4t.theme') === 'dark') {
         document.documentElement.setAttribute('data-theme', 'dark');
-        document.querySelector('meta[name="theme-color"]').setAttribute('content', '#161412');
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0e0e10');
       }
     } catch (e) {}
   </script>
   <style>
-    html, body { background: #f5f2ec; }
-    html[data-theme='dark'], html[data-theme='dark'] body { background: #161412; }
+    html, body { background: #f4f4f5; }
+    html[data-theme='dark'], html[data-theme='dark'] body { background: #0e0e10; }
   </style>
 
   <!-- Standalone web-app hints. The apple-prefixed form alone is deprecated

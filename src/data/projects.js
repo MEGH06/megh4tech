@@ -186,8 +186,8 @@ export const PROJECTS = [
   },
   {
     id: 'lawtune',
+    shot: '/shots/lawtune.jpg',
     viz: 'scales',
-    vizLabel: 'Legal Q&A · simulated',
     pos: 2,
     title: 'LawTune',
     field: 'Legal AI',
