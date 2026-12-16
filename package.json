@@ -12,10 +12,12 @@
     "refresh:oss": "node tools/refresh-feeds.mjs --oss"
   },
   "dependencies": {
+    "@fontsource-variable/newsreader": "^5.3.1",
     "@fontsource-variable/schibsted-grotesk": "^5.3.1",
     "@fontsource/fragment-mono": "^5.3.1",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",

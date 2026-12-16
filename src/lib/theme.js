@@ -17,4 +17,17 @@ export function setTheme(next) {
   window.dispatchEvent(new CustomEvent('themechange', { detail: next }));
 }
 
-export const toggleTheme = () => setTheme(getTheme() === 'dark' ? 'light' : 'dark');
+/**
+ * Toggle, opening the new theme as a circle from where the click was (View
+ * Transitions where the browser has them; an instant switch where not).
+ */
+export function toggleTheme(e) {
+  const next = getTheme() === 'dark' ? 'light' : 'dark';
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!document.startViewTransition || reduce) { setTheme(next); return; }
+  const r = e?.currentTarget?.getBoundingClientRect?.();
+  const root = document.documentElement.style;
+  root.setProperty('--vt-x', r ? `${r.left + r.width / 2}px` : '50%');
+  root.setProperty('--vt-y', r ? `${r.top + r.height / 2}px` : '0px');
+  document.startViewTransition(() => setTheme(next));
+}

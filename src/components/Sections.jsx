@@ -19,12 +19,12 @@ import { PROJECT_RANK, FEATURED } from '../data/rank';
 export function Section({ id, num, title, note, children }) {
   return (
     <section className="section wrap" id={id} aria-labelledby={`${id}-title`}>
-      <div className="section-head">
+      <div className="section-head" data-reveal>
         <span className="section-num">{num}</span>
         <h2 className="section-title" id={`${id}-title`}>{title}</h2>
         {note ? <p className="section-note">{note}</p> : null}
       </div>
-      <div>{children}</div>
+      <div data-reveal style={{ '--d': '120ms' }}>{children}</div>
     </section>
   );
 }

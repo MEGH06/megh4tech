@@ -16,7 +16,7 @@ const WINS = SUMMARY.find((s) => s.label === 'Wins')?.value;
  * slogan. The work further down makes the case; the opening line does not
  * have to.
  */
-export const HEADLINE = 'Hi, I’m Megh. I build software, mostly around AI.';
+export const HEADLINE = ['Hi, I’m Megh.', 'I build software,', 'mostly around AI.'];
 
 /** Under the headline: who, where, and where the experience came from. */
 export const SUBHEAD =

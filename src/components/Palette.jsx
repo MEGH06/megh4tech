@@ -27,7 +27,7 @@ function buildIndex() {
   out.push({ group: 'Links', id: 'gh', label: 'GitHub', hint: 'github.com/MEGH06', href: CONTACT.github });
   out.push({ group: 'Links', id: 'li', label: 'LinkedIn', hint: 'profile', href: CONTACT.linkedin });
   out.push({ group: 'Links', id: 'md', label: 'Medium', hint: 'writing', href: CONTACT.medium });
-  out.push({ group: 'Settings', id: 'theme', label: 'Toggle light / dark theme', action: toggleTheme });
+  out.push({ group: 'Settings', id: 'theme', label: 'Toggle light / dark theme', action: () => toggleTheme() });
   return out;
 }
 

@@ -8,6 +8,10 @@ import { createRoot } from 'react-dom/client';
 // labels, the terminal). Self-hosted, latin subset only.
 import '@fontsource-variable/schibsted-grotesk/wght.css';
 import '@fontsource/fragment-mono/latin-400.css';
+// Newsreader for headlines: an editorial serif with optical sizes, set large
+// with italic accents. It is what makes the page read as written, not built.
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
 
 import './styles/site.css';
 

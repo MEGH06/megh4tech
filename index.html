@@ -61,6 +61,7 @@
   <!-- Apply the stored theme before first paint, so there is no flash of the
        wrong one. Light (paper) is the default. -->
   <script>
+    document.documentElement.classList.add('js');
     try {
       if (localStorage.getItem('m4t.theme') === 'dark') {
         document.documentElement.setAttribute('data-theme', 'dark');
