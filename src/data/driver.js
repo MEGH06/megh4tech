@@ -44,12 +44,13 @@ export const DRIVER_ROLES = [
 export const BIO = [
   'I am pursuing a B.Tech in Computer Science and Engineering with a '
   + 'specialisation in Data Science at D.J. Sanghvi College of Engineering, '
-  + 'along with an Honours in Computational Finance. My work sits at the '
+  + 'along with an Honours in Computational Finance, and I graduate in summer '
+  + '2027. My work sits at the '
   + 'intersection of AI, software engineering and research.',
 
   'I have built machine-learning systems, generative AI applications, RAG '
   + 'pipelines, multi-agent systems, computer vision projects, financial '
-  + 'models and research tools — and the engineering around them: backend '
+  + 'models and research tools, along with the engineering around them: backend '
   + 'services, APIs, authentication, data schemas, databases, cloud services, '
   + 'Docker, Terraform and deployment. I work on the product side too, on '
   + 'application design, UX and the interfaces people actually use.',
@@ -59,7 +60,7 @@ export const BIO = [
   + 'has been presented, and I am currently researching federated learning and '
   + 'writing a paper on it.',
 
-  'A lot of the rest has come from hackathons — taking an idea and getting it '
+  'A lot of the rest has come from hackathons: taking an idea and getting it '
   + 'working under a hard deadline. That has run through autonomous software '
   + 'engineering, legal AI, fintech, cybersecurity, multimodal retrieval, '
   + 'computer vision and financial risk.',
@@ -81,7 +82,7 @@ const current = LADDER.find((r) => r.current);
  */
 export const DRIVER_STATS = [
   { value: pad(wins), label: 'Hackathons won' },
-  { value: current?.score ?? '—', label: current?.unit ?? 'CGPA' },
+  { value: current?.score ?? '', label: current?.unit ?? 'CGPA' },
   { value: GUIDED, label: 'People guided' },
 ];
 
@@ -89,7 +90,7 @@ export const DRIVER_STATS = [
 export const DRIVER_SPEC = [
   { k: 'Discipline', v: 'AI / ML Engineer' },
   { k: 'Based', v: 'Mumbai, India' },
-  { k: 'Reading', v: 'B.Tech CSE — Data Science, D.J. Sanghvi' },
+  { k: 'Reading', v: 'B.Tech CSE (Data Science), D.J. Sanghvi' },
   { k: 'Research', v: 'Physics-Informed Neural Networks' },
   { k: 'Currently', v: 'Research Intern, IIT Bombay', live: true },
 ];

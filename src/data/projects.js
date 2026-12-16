@@ -33,7 +33,7 @@ export const PROJECTS = [
     title: 'Forge',
     field: 'Autonomous Engineering',
     blurb:
-      'An autonomous engineering org in a box — describe what you want, and it '
+      'An autonomous engineering org in a box: describe what you want, and it '
       + 'builds, tests and ships it without a human in the room.',
     problem:
       'Getting software built means a team, a review process, a deploy pipeline '
@@ -43,7 +43,7 @@ export const PROJECTS = [
     built:
       'A swarm of Codex agents takes a plain-English brief and builds against it '
       + 'in parallel rather than in sequence. An eval gate scores the attempts '
-      + 'and kills the weak ones, so bad work never reaches the merge — then the '
+      + 'and kills the weak ones, so bad work never reaches the merge. Then the '
       + 'best parts of the survivors are merged into a single product. It ships '
       + 'itself to a live URL, and when it breaks it heals itself.',
     result:
@@ -67,7 +67,7 @@ export const PROJECTS = [
       + 'sight.',
     problem:
       'Plastic sorting is done by hand, at speed, by people who have to be '
-      + 'right about material type — and the compliance reporting that follows '
+      + 'right about material type, and the compliance reporting that follows '
       + 'is a second job on top of the first.',
     built:
       'Real-time detection through Roboflow and OpenCV behind a FastAPI '
@@ -93,8 +93,8 @@ export const PROJECTS = [
       + 'terrain.',
     problem:
       'Off-road driving has no lane markings, no kerbs and no signage. The '
-      + 'model has to read the ground itself — which of this is rock, which is '
-      + 'scrub, which is drivable — from terrain that looks nearly uniform.',
+      + 'model has to read the ground itself (which of this is rock, which is '
+      + 'scrub, which is drivable) from terrain that looks nearly uniform.',
     built:
       'Mask2Former on a Swin-Large backbone, classifying terrain into trees, '
       + 'rock, sky and the other off-road classes. Specialised loss handling '
@@ -142,8 +142,8 @@ export const PROJECTS = [
       + 'diagrams, and in technical documents the diagram is frequently where '
       + 'the answer is.',
     built:
-      'Text and visual retrieval running together — CLIP for the visual '
-      + 'representations, ChromaDB for the vectors — so an answer can draw on '
+      'Text and visual retrieval running together: CLIP for the visual '
+      + 'representations, ChromaDB for the vectors. That way an answer can draw on '
       + 'both and show the relevant figure beside it rather than describing '
       + 'something the reader cannot see.',
     pos: 9,
@@ -167,7 +167,7 @@ export const PROJECTS = [
     built:
       'Three stages over one pipeline: PanicNotes consolidates the material '
       + 'whatever format it came in, CramBot answers questions against it, and '
-      + 'Quizzard generates quizzes from the same source — so the answers and '
+      + 'Quizzard generates quizzes from the same source, so the answers and '
       + 'the questions both come from the actual material.',
     viz: 'documents',
     vizLabel: 'Note consolidation · simulated',
@@ -199,11 +199,11 @@ export const PROJECTS = [
       + 'often do not read English. A model big enough to reason about case law '
       + 'will not fit on a mid-range phone, and full fine-tuning across 22 '
       + 'languages was never going to run on the compute available.',
-    role: 'Sole engineer — fine-tuning through on-device deployment.',
+    role: 'Sole engineer, from fine-tuning through on-device deployment.',
     built:
       'LoRA on a 4-bit quantised Gemma-2B, so the whole thing fits inside the '
       + 'compute a phone actually has. Guardrails hold it inside the legal '
-      + 'domain and make abstention the default rather than an afterthought — '
+      + 'domain and make abstention the default rather than an afterthought: '
       + 'a legal assistant that guesses is worse than one that declines. '
       + 'Inference runs locally through MLX.',
     result: null,
@@ -226,7 +226,7 @@ export const PROJECTS = [
     role: 'Built the agent architecture and the verification layer. '
       + 'Placed 2nd Runner-Up at Hackanova 5.0.',
     built:
-      'Four cooperating agents — retrieval, ranking, synthesis, verification — '
+      'Four cooperating agents (retrieval, ranking, synthesis, verification) '
       + 'over API-driven ingestion from scholarly repositories. An LLM council '
       + 'evaluation framework cross-checks claims against sources so '
       + 'contradictions surface instead of being smoothed over.',
@@ -249,7 +249,7 @@ export const PROJECTS = [
     blurb:
       'Systemic banking-risk modelling that updates as the news breaks.',
     problem:
-      'Bank risk is not independent — one institution failing moves the others, '
+      'Bank risk is not independent: one institution failing moves the others, '
       + 'and a score computed quarterly is stale by the time anyone reads it.',
     role: 'Built the forecasting and risk-propagation system end to end. '
       + 'Runner-Up in the Core ML track at Datathon 2026.',
@@ -279,7 +279,7 @@ export const PROJECTS = [
     role: 'Built at Hackxios 2K25, where it won the Innovation Track.',
     built:
       'Liquidity forecasting over simulated cashflow scenarios, with agents that '
-      + 'act on the forecast rather than reporting it — locking safety buffers '
+      + 'act on the forecast rather than reporting it, locking safety buffers '
       + 'and pausing subscriptions once the risk of a bounce crosses a threshold. '
       + 'Insurance and tax workflows sit on the same forecast.',
     result: 'Liquidity risk predicted at 85% accuracy.',

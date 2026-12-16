@@ -236,7 +236,7 @@ function buildJourney() {
       key: `role-${r.id}`,
       year: y ?? 'along',
       month: monthOf(r.period),
-      date: r.period ? r.period.replace(/\s*—\s*/, ' – ').replace(/ \d{4}(?= –)/, '') : null,
+      date: r.period ? r.period.replace(/\s*[—–]\s*/, ' – ').replace(/ \d{4}(?= –)/, '') : null,
       kind: r.kind,
       title: r.org ? `${r.title}, ${r.org}` : r.title,
       body: r.detail,

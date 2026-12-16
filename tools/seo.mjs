@@ -101,7 +101,7 @@ function jsonld() {
     '@type': 'ProfilePage',
     '@id': `${SITE}#page`,
     url: SITE,
-    name: `${NAME} — AI/ML & Full Stack Engineer, Mumbai`,
+    name: `${NAME}, AI/ML & Full Stack Engineer, Mumbai`,
     inLanguage: 'en',
     dateModified: new Date().toISOString().slice(0, 10),
     mainEntity: { '@id': `${SITE}#megh` },
@@ -118,7 +118,7 @@ function noscript() {
   const w = (s) => L.push(s);
 
   w(`<h1>${esc(NAME)}</h1>`);
-  w(`<p>${esc(DRIVER_ROLES.join(' · '))} — ${esc(DRIVER.base)}</p>`);
+  w(`<p>${esc(DRIVER_ROLES.join(' · '))}, ${esc(DRIVER.base)}</p>`);
   w(`<p>${esc(DRIVER.blurb)}</p>`);
 
   w('<h2>About</h2>');
@@ -143,19 +143,19 @@ function noscript() {
   w('<h2>Research</h2>');
   RESEARCH.forEach((r) => {
     w(`<h3>${esc(r.title)}</h3>`);
-    w(`<p>${esc(r.status)}${r.where ? ` — ${esc(r.where)}` : ''}</p>`);
+    w(`<p>${esc(r.status)}${r.where ? `, ${esc(r.where)}` : ''}</p>`);
     if (r.blurb) w(`<p>${esc(r.blurb)}</p>`);
     if (r.paper) w(`<p>${link(r.paper, 'Paper')}</p>`);
   });
 
   w('<h2>Achievements</h2>');
   w('<ul>');
-  RESULTS.forEach((r) => w(`<li>${esc(r.event)}${r.venue ? ` — ${esc(r.venue)}` : ''}</li>`));
+  RESULTS.forEach((r) => w(`<li>${esc(r.event)}${r.venue ? `, ${esc(r.venue)}` : ''}</li>`));
   w('</ul>');
 
   w('<h2>Experience</h2>');
   ROLES.forEach((r) => {
-    w(`<h3>${esc(r.title)}${r.org ? ` — ${esc(r.org)}` : ''}</h3>`);
+    w(`<h3>${esc(r.title)}${r.org ? `, ${esc(r.org)}` : ''}</h3>`);
     if (r.period) w(`<p>${esc(r.period)}</p>`);
     if (r.detail) w(`<p>${esc(r.detail)}</p>`);
   });
@@ -163,7 +163,7 @@ function noscript() {
   w('<h2>Education</h2>');
   w('<ul>');
   LADDER.forEach((l) => {
-    const score = l.score ? ` — ${esc(l.score)}${esc(l.unit || '')}` : '';
+    const score = l.score ? `, ${esc(l.score)}${esc(l.unit || '')}` : '';
     w(`<li>${esc(l.institution)}: ${esc(l.qualification)}${score}</li>`);
   });
   w('</ul>');

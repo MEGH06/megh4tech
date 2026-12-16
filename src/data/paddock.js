@@ -27,7 +27,7 @@ export const ROLES = [
       + 'up under sparse and noisy environmental data, and ran physics-guided '
       + 'learning experiments to generalise across unseen climatic conditions.',
     // Confirmed ended December 2025.
-    period: 'Jun 2025 — Dec 2025',
+    period: 'Jun 2025 – Dec 2025',
     skills: ['PINNs', 'Deep Learning', 'PyTorch', 'TimeGAN'],
   },
   {
@@ -48,12 +48,12 @@ export const ROLES = [
     org: 'DJS Compute',
     detail:
       'Mentoring juniors in Machine Learning and AI by guiding them through '
-      + 'core concepts, practical projects and best practices — helping them '
+      + 'core concepts, practical projects and best practices, helping them '
       + 'understand algorithms, build hands-on applications, improve their '
       + 'research and coding, and develop confidence in real-world '
       + 'problem-solving. 200+ people guided, plus active mentoring of hackathon '
       + 'teams.',
-    period: '2025 — Present',
+    period: '2025 – Present',
     skills: ['ML', 'Deep Learning', 'AI'],
   },
   {

@@ -81,7 +81,7 @@ export const RESULTS = [
     project: 'LitAgent',
     blurb:
       'Autonomous research agent running a 15-step literature-review pipeline '
-      + 'across Semantic Scholar, arXiv and PubMed — expanding citation graphs, '
+      + 'across Semantic Scholar, arXiv and PubMed, expanding citation graphs, '
       + 'parsing PDFs, detecting contradictions between studies and synthesising '
       + 'a report. Multi-agent "LLM Council" debate for peer-review style '
       + 'analysis, with a research dashboard, Chrome extension doing citation '
@@ -113,14 +113,14 @@ export const RESULTS = [
     blurb:
       'Autonomous agentic finance co-pilot for gig workers. Predicts liquidity '
       + 'risk at 85% accuracy, heads off EMI defaults without being asked, and '
-      + 'optimises insurance and tax workflows — improving long-term credit '
+      + 'optimises insurance and tax workflows, improving long-term credit '
       + 'health through real-time simulation.',
     stack: ['Agentic AI', 'Forecasting', 'FinTech'],
   },
   {
     round: 7,
     event: 'Co-Code Hackathon',
-    venue: 'DJ Sanghvi College — hybrid',
+    venue: 'DJ Sanghvi College (hybrid)',
     result: '2nd Runner-Up',
     season: '2025',
   },

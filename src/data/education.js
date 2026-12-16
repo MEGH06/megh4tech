@@ -13,7 +13,7 @@ export const LADDER = [
   {
     id: 'ssc',
     institution: 'Dominic Savio High School',
-    qualification: 'Secondary — SSC',
+    qualification: 'Secondary (SSC)',
     season: null,
     score: '82.20',
     unit: '%',
@@ -22,7 +22,7 @@ export const LADDER = [
   {
     id: 'hsc',
     institution: 'Dixit Rd Jr College',
-    qualification: 'Higher Secondary — HSC',
+    qualification: 'Higher Secondary (HSC)',
     season: null,
     score: '78.00',
     unit: '%',
