@@ -31,11 +31,11 @@ export const BOARDS = {
   f1: {
     label: 'Formula 1', color: '#ff453a', title: 'Lewis Hamilton', line: 'Seven times.',
     cards: [
-      { kind: 'photo', img: 'ham-young', cap: 'The kid', sub: 'McLaren, 1998' },
-      { kind: 'photo', img: 'ham-mclaren', cap: 'McLaren', sub: '2008' },
-      { kind: 'photo', img: 'ham-rosberg', cap: 'Lewis and Nico', sub: '2013–16' },
-      { kind: 'photo', img: 'ham-merc', cap: 'Mercedes', sub: '2013–24' },
-      { kind: 'photo', img: '/life/f1-sq.webp', cap: 'Ferrari', sub: '2025' },
+      { kind: 'photo', img: 'ham-ferrari' },
+      { kind: 'photo', img: 'ham-mclaren' },
+      { kind: 'photo', img: 'ham-rosberg' },
+      { kind: 'photo', img: 'ham-merc' },
+      { kind: 'photo', img: 'f1-senna' },
     ],
   },
 

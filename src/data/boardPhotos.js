@@ -5,8 +5,6 @@
  */
 export const BOARD_PHOTOS = {
   'ham-mclaren': { land: true, title: 'Lewis Hamilton 2008 Britain', by: 'Marc Evans', licence: 'CC BY-SA 2.0', url: 'https://commons.wikimedia.org/wiki/File:Lewis_Hamilton_2008_Britain.jpg' },
-  'ham-merc': { land: false, title: '2014 Chinese Grand Prix - Lewis Hamilton holding winners\' trophy with Nico Rosberg and Fernando Alonso', by: 'Drew Bates', licence: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:2014_Chinese_Grand_Prix_-_Lewis_Hamilton_holding_winners%27_trophy_with_Nico_Rosberg_and_Fernando_Alonso.jpg' },
-  'ham-rosberg': { land: true, title: 'Hamilton and Rosberg 2014', by: 'Thomas Ormston', licence: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Hamilton_and_Rosberg_2014.jpg' },
   'messi-clasico': { land: true, own: true },
   'messi-kiss': { land: false, own: true },
   'messi-msn': { land: true, own: true },
@@ -30,4 +28,8 @@ export const BOARD_PHOTOS = {
   'movie-mentalist': { land: true, wide: true, own: true },
   'poster-htlag': { land: false, poster: true, own: true },
   'poster-tobey': { land: false, poster: true, own: true },
+  'f1-senna': { land: false, own: true },
+  'ham-ferrari': { land: false, own: true },
+  'ham-merc': { land: false, own: true },
+  'ham-rosberg': { land: true, wide: true, own: true },
 };

@@ -5,15 +5,12 @@ import OSHero from './components/os/OSHero';
 import Spaces from './components/os/Spaces';
 import Wallpaper from './components/os/Wallpaper';
 import PhoneHome from './components/os/PhoneHome';
-import { PHOTOS } from './data/credits';
-import { BOARD_PHOTOS } from './data/boardPhotos';
 import Palette from './components/Palette';
 import Contact from './components/Contact';
 import {
   About, Work, Journey, OpenSource, Research, Writing, Education, Skills,
 } from './components/Sections';
 import { CONTACT } from './data/contact';
-import { DRIVER } from './data/driver';
 
 /**
  * The site. One page, read top to bottom: who, what he has built, the four
@@ -53,6 +50,28 @@ export default function Site() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  // Chrome and Safari turn a sideways two-finger swipe into Back or Forward,
+  // which throws the visitor off the site. Here a sideways swipe only ever
+  // moves the desktops, so a sideways wheel that nothing under the pointer
+  // can scroll is stopped before the browser sees it.
+  useEffect(() => {
+    const scrollsX = (el, dx) => {
+      for (; el && el !== document.body && el.nodeType === 1; el = el.parentElement) {
+        if (el.scrollWidth <= el.clientWidth) continue;
+        const o = getComputedStyle(el).overflowX;
+        if (o !== 'auto' && o !== 'scroll') continue;
+        if (dx < 0 ? el.scrollLeft > 0 : el.scrollLeft + el.clientWidth < el.scrollWidth - 1) return true;
+      }
+      return false;
+    };
+    const onWheel = (e) => {
+      if (e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      if (!scrollsX(e.target, e.deltaX)) e.preventDefault();
+    };
+    window.addEventListener('wheel', onWheel, { passive: false });
+    return () => window.removeEventListener('wheel', onWheel);
   }, []);
 
   // Weighted, smooth scrolling on desktop. Phones keep their native scroll,
@@ -102,21 +121,6 @@ export default function Site() {
         <Skills />
         <Contact />
       </main>
-      <footer className="footer">
-        <div className="wrap footer-in">
-          <span>© {new Date().getFullYear()} {DRIVER.first} {DRIVER.last}</span>
-          <span>Press ⌘K to search · built by hand in Mumbai</span>
-        </div>
-        <p className="wrap credits">
-          Photos from Wikimedia Commons:{' '}
-          {[...Object.values(PHOTOS), ...Object.values(BOARD_PHOTOS)].filter((c) => c.url).map((c, i, a) => (
-            <span key={c.url}>
-              <a href={c.url} target="_blank" rel="noreferrer">{c.title}</a>, {c.by} ({c.licence}){i < a.length - 1 ? '; ' : '.'}
-            </span>
-          ))}
-          {Object.values(BOARD_PHOTOS).some((c) => !c.url) ? ' Film posters and match photos belong to their owners.' : null}
-        </p>
-      </footer>
       {palette ? <Palette onClose={() => setPalette(false)} /> : null}
     </>
   );

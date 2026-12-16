@@ -251,6 +251,10 @@ export default function Spaces({ index, setIndex }) {
   const fromScroll = useRef(false);
   const inView = useRef(false);
   const [desk, setDesk] = useState(false);
+  const [hint, setHint] = useState(false);
+  // Set once the visitor has swiped or used the arrow keys: they know.
+  const swiped = useRef(false);
+  const autoAt = useRef(0);
   const last = SPACES.length - 1;
 
   const go = useCallback((i) => setIndex(Math.max(0, Math.min(last, i))), [setIndex, last]);
@@ -293,8 +297,8 @@ export default function Spaces({ index, setIndex }) {
     io.observe(root.current);
     const onKey = (e) => {
       if (!inView.current || /input|textarea/i.test(document.activeElement?.tagName)) return;
-      if (e.key === 'ArrowRight') { e.preventDefault(); go(idx.current + 1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx.current - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); swiped.current = true; go(idx.current + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); swiped.current = true; go(idx.current - 1); }
     };
     // Each trackpad gesture is read as sideways or vertical. Hands are not
     // precise, so a swipe that drifts up or down still counts as sideways if
@@ -323,6 +327,7 @@ export default function Spaces({ index, setIndex }) {
     };
     const commit = (dir) => {
       locked = true; lockedAt = performance.now();
+      swiped.current = true;
       const to = Math.max(0, Math.min(last, idx.current + dir));
       setDrag(0);
       if (to !== idx.current) go(to);
@@ -366,12 +371,46 @@ export default function Spaces({ index, setIndex }) {
     };
   }, [go, desk, last]);
 
+  // Not everyone knows the desktops swipe. If they sit on screen untouched
+  // for about half a minute, they move on by themselves once, with a small
+  // trackpad showing the gesture, and keep doing so every half minute until
+  // the visitor swipes or uses the arrow keys. Any pointer movement, scroll
+  // or key over the desktops restarts the wait, so nothing slides away while
+  // someone is reading.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const WAIT = 35000;
+    let since = performance.now();
+    let step = 0; let hide = 0;
+    const poke = () => { since = performance.now(); };
+    const el = root.current;
+    const evs = ['pointermove', 'pointerdown', 'wheel', 'touchstart', 'focusin'];
+    evs.forEach((ev) => el.addEventListener(ev, poke, { passive: true }));
+    window.addEventListener('keydown', poke);
+    const tick = window.setInterval(() => {
+      if (swiped.current || !inView.current || document.hidden || idx.current >= last) { poke(); return; }
+      if (performance.now() - since < WAIT) return;
+      poke();
+      setHint(true);
+      step = window.setTimeout(() => { autoAt.current = performance.now(); go(idx.current + 1); }, 900);
+      hide = window.setTimeout(() => setHint(false), 3800);
+    }, 1000);
+    return () => {
+      window.clearInterval(tick); window.clearTimeout(step); window.clearTimeout(hide);
+      evs.forEach((ev) => el.removeEventListener(ev, poke));
+      window.removeEventListener('keydown', poke);
+    };
+  }, [go, last]);
+
   // Phone: follow the native swipe.
   const onTrackScroll = () => {
     if (desk) return;
     const t = track.current;
     const i = Math.round(t.scrollLeft / t.clientWidth);
-    if (i !== index) { fromScroll.current = true; setIndex(i); }
+    if (i !== index) {
+      if (performance.now() - autoAt.current > 1500) swiped.current = true;
+      fromScroll.current = true; setIndex(i);
+    }
   };
 
   return (
@@ -408,6 +447,10 @@ export default function Spaces({ index, setIndex }) {
 
       <button type="button" className="sp-arrow prev" onClick={() => go(index - 1)} disabled={index === 0} aria-label="Previous desktop"><Chevron dir={-1} /></button>
       <button type="button" className="sp-arrow next" onClick={() => go(index + 1)} disabled={index === last} aria-label="Next desktop"><Chevron dir={1} /></button>
+      <div className={`sp-hint${hint ? ' show' : ''}`} aria-hidden="true">
+        <span className="sp-pad"><i /><i /></span>
+        {desk ? 'Swipe with two fingers' : 'Swipe sideways'}
+      </div>
       <p className="spaces-foot">
         <button type="button" className="sp-step" onClick={() => go(index - 1)} disabled={index === 0} aria-label="Previous desktop"><Chevron dir={-1} /></button>
         <span className="sp-count">{index + 1} / {SPACES.length}</span>
