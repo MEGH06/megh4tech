@@ -146,7 +146,7 @@ export default function PhoneHome({ onOpenPalette }) {
     setOpen({ id, origin: r ? { left: r.left, top: r.top, width: r.width, height: r.height } : null });
   }, [onOpenPalette]);
 
-  const goTo = useCallback((i) => { const s = SPACES[i]; if (s) setOpen({ id: s.id, origin: null }); }, []);
+  const goTo = useCallback((id) => { if (SPACES.some((s) => s.id === id)) setOpen({ id, origin: null }); }, []);
 
   const onPages = () => {
     const el = pages.current;

@@ -38,7 +38,7 @@ const HELP = [
 
 const stat = (label) => SUMMARY.find((s) => s.label === label)?.value;
 
-export default function Shell({ goTo, cwd: startDir = '~', initial, chips = true, className = '' }) {
+export default function Shell({ goTo, onExit, focus = false, cwd: startDir = '~', initial, chips = true, className = '' }) {
   const [lines, setLines] = useState(() => initial ?? [
     { k: 'sys', t: `Last login: ${new Date().toDateString()} on ttys001` },
     { k: 'sys', t: 'Type help to see what this terminal can do.' },
@@ -51,6 +51,7 @@ export default function Shell({ goTo, cwd: startDir = '~', initial, chips = true
   const body = useRef(null);
 
   useEffect(() => { body.current.scrollTop = body.current.scrollHeight; }, [lines]);
+  useEffect(() => { if (focus) input.current?.focus({ preventScroll: true }); }, [focus]);
 
   const print = (...out) => out.flat().map((t) => (typeof t === 'string' ? { k: 'out', t } : t));
 
@@ -59,18 +60,17 @@ export default function Shell({ goTo, cwd: startDir = '~', initial, chips = true
     if (!t) return print('usage: open <project | github | linkedin | email | wins | research>');
     const p = RANKED.find((x) => x.id === t || slug(x.title) === t);
     if (p) {
-      const i = SPACES.findIndex((s) => s.id === p.id);
-      if (i >= 0) { goTo?.(i); return print(`Opening ${p.title}…`); }
+      if (SPACES.some((s) => s.id === p.id)) { goTo?.(p.id); return print(`Opening ${p.title}…`); }
       const url = p.demo || p.code;
       if (url) { window.open(url, '_blank', 'noopener'); return print(`Opening ${p.title} in a new tab…`); }
-      goTo?.(SPACES.findIndex((s) => s.id === 'all'));
+      goTo?.('all');
       return print(`${p.title} is in the Projects folder. Opening it…`);
     }
     if (LINKS[t]) { window.open(LINKS[t], t === 'email' ? '_self' : '_blank', 'noopener'); return print(`Opening ${t}…`); }
     if (SPACE_ALIASES[t]) {
-      const i = SPACES.findIndex((s) => s.id === SPACE_ALIASES[t]);
-      goTo?.(i);
-      return print(`Opening ${SPACES[i].label}…`);
+      const s = SPACES.find((x) => x.id === SPACE_ALIASES[t]);
+      goTo?.(s.id);
+      return print(`Opening ${s.label}…`);
     }
     return print(`open: ${target}: no such project or app. Try ls projects`);
   };
@@ -128,9 +128,9 @@ export default function Shell({ goTo, cwd: startDir = '~', initial, chips = true
       case 'date': return print(new Date().toString());
       case 'echo': return print(arg);
       case 'clear': setLines([]); return null;
-      case 'exit': return print('There is no escape. Try open github instead.');
+      case 'exit': if (onExit) { window.setTimeout(onExit, 250); return print('[Process completed]'); } return print('There is no escape. Try open github instead.');
       case 'sudo':
-        if (/hire\s+megh/i.test(arg)) { window.setTimeout(() => goTo?.(SPACES.findIndex((s) => s.id === 'mail')), 500); return print('[sudo] password accepted.', 'Opening a mail window…'); }
+        if (/hire\s+megh/i.test(arg)) { window.setTimeout(() => goTo?.('mail'), 500); return print('[sudo] password accepted.', 'Opening a mail window…'); }
         return print(`${DRIVER.first.toLowerCase()} is not in the sudoers file. This incident will be reported.`);
       case 'rm': return print('Nice try.');
       case 'vim': case 'nano': return print('Let’s not. Nobody has ever left.');

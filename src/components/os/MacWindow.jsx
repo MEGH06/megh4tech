@@ -6,7 +6,7 @@ import { useRef } from 'react';
  * its title bar. Clicking it calls `onFocus`, so the desktop can raise it.
  */
 export default function MacWindow({
-  title, toolbar, className = '', style, drag = false, onFocus, children, label,
+  title, toolbar, className = '', style, drag = false, onFocus, onClose, children, label,
 }) {
   const ref = useRef(null);
   const pos = useRef({ x: 0, y: 0 });
@@ -38,7 +38,11 @@ export default function MacWindow({
       aria-label={label ?? title}
     >
       <header className={`mac-bar${toolbar ? ' has-tools' : ''}`} onPointerDown={onDown}>
-        <span className="lights" aria-hidden="true"><i /><i /><i /></span>
+        {onClose ? (
+          <span className="lights">
+            <button type="button" className="light-close" onClick={onClose} aria-label="Close" /><i aria-hidden="true" /><i aria-hidden="true" />
+          </span>
+        ) : <span className="lights" aria-hidden="true"><i /><i /><i /></span>}
         {toolbar ?? <span className="mac-title">{title}</span>}
       </header>
       <div className="mac-body">{children}</div>

@@ -5,12 +5,14 @@ import OSHero from './components/os/OSHero';
 import Spaces from './components/os/Spaces';
 import Wallpaper from './components/os/Wallpaper';
 import PhoneHome from './components/os/PhoneHome';
+import TerminalWindow from './components/os/TerminalWindow';
 import Palette from './components/Palette';
 import Contact from './components/Contact';
 import {
   About, Work, Journey, OpenSource, Research, Writing, Education, Skills,
 } from './components/Sections';
 import { CONTACT } from './data/contact';
+import { DESK } from './data/spaces';
 
 /**
  * The site. One page, read top to bottom: who, what he has built, the four
@@ -20,6 +22,8 @@ import { CONTACT } from './data/contact';
 export default function Site() {
   const [palette, setPalette] = useState(false);
   const [space, setSpace] = useState(0);
+  const [term, setTerm] = useState(false);
+  const closeTerm = useCallback(() => setTerm(false), []);
   const [phone, setPhone] = useState(() => window.matchMedia('(max-width: 760px)').matches);
 
   useEffect(() => {
@@ -40,7 +44,10 @@ export default function Site() {
 
   useEffect(() => {
     const onKey = (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      if (e.ctrlKey && e.key === '`') {
+        e.preventDefault();
+        setTerm((v) => !v);
+      } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setPalette((v) => !v);
       } else if (e.key === '/' && !/input|textarea|select/i.test(document.activeElement?.tagName)) {
@@ -102,7 +109,8 @@ export default function Site() {
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <MenuBar onOpenPalette={() => setPalette(true)} />
+      <MenuBar onOpenPalette={() => setPalette(true)} onTerminal={phone ? undefined : () => setTerm((v) => !v)} terminal={term} />
+      {term && !phone ? <TerminalWindow onClose={closeTerm} goTo={(id) => toSpaces(Math.max(0, DESK.findIndex((s) => s.id === id)))} /> : null}
       {phone ? <PhoneHome onOpenPalette={() => setPalette(true)} /> : (
         <>
           <OSHero onStart={start} onPick={toSpaces} />

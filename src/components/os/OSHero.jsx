@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { DRIVER, DRIVER_ROLES } from '../../data/driver';
 import { CONTACT } from '../../data/contact';
-import { SPACES } from '../../data/spaces';
+import { DESK as SPACES } from '../../data/spaces';
 import Wallpaper from './Wallpaper';
 import Widgets from './Widgets';
 import Board from './Board';

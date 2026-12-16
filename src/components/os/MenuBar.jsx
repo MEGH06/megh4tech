@@ -27,10 +27,16 @@ const Search = () => (
   </svg>
 );
 
+const Prompt = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="2.5" y="4" width="19" height="16" rx="3.5" /><path d="m7 9.5 3 2.5-3 2.5M12.5 15h4.5" />
+  </svg>
+);
+
 const clock = (d) => `${d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}  ${d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`;
 
 /** The menu bar: white and outlined by day, dark by night, always on top. */
-export default function MenuBar({ onOpenPalette }) {
+export default function MenuBar({ onOpenPalette, onTerminal, terminal = false }) {
   const [theme, setThemeState] = useState(getTheme);
   const [now, setNow] = useState(() => new Date());
 
@@ -51,6 +57,11 @@ export default function MenuBar({ onOpenPalette }) {
         {LINKS.map((l) => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}
       </ul>
       <div className="mb-right">
+        {onTerminal ? (
+          <button type="button" className={`mb-btn mb-term${terminal ? ' on' : ''}`} onClick={onTerminal} aria-pressed={terminal} aria-label="Terminal (⌃`)">
+            <Prompt /><span>Terminal</span>
+          </button>
+        ) : null}
         <button type="button" className="mb-btn" onClick={onOpenPalette} aria-label="Search and menu (⌘K)"><Search /></button>
         <button type="button" className="mb-btn" onClick={toggleTheme} aria-label={`Switch to ${theme === 'dark' ? 'day' : 'night'}`}>
           {theme === 'dark' ? <Sun /> : <Moon />}

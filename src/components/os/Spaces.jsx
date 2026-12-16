@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { SPACES, RANKED } from '../../data/spaces';
+import { DESK as SPACES, RANKED } from '../../data/spaces';
 import { RESULTS, SUMMARY } from '../../data/results';
 import { RESEARCH } from '../../data/programmes';
 import { CONTACT } from '../../data/contact';
@@ -46,7 +46,7 @@ function Safari({ p, drag }) {
   return (
     <MacWindow className="win-safari" toolbar={toolbar} drag={drag} label={`${p.title} in Safari`}>
       <div className="safari-page">
-        {p.shot ? <img src={asset(p.shot)} alt={`${p.title} screenshot`} loading="lazy" decoding="async" />
+        {p.shot ? <img src={asset(p.shot)} alt={`${p.title} screenshot`} fetchPriority="low" decoding="async" />
           : <ProjectViz mode={p.viz} label={p.vizLabel} />}
       </div>
     </MacWindow>
@@ -258,6 +258,8 @@ export default function Spaces({ index, setIndex }) {
   const last = SPACES.length - 1;
 
   const go = useCallback((i) => setIndex(Math.max(0, Math.min(last, i))), [setIndex, last]);
+  // The terminals inside the desktops open other desktops by name.
+  const goId = useCallback((id) => { const i = SPACES.findIndex((s) => s.id === id); if (i >= 0) go(i); }, [go]);
 
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 961px)');
@@ -439,7 +441,7 @@ export default function Spaces({ index, setIndex }) {
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${SPACES.length}: ${s.label}`}
             >
-              <div className="space-in"><SpaceBody s={s} drag={desk} goTo={go} /></div>
+              <div className="space-in"><SpaceBody s={s} drag={desk} goTo={goId} /></div>
             </div>
           ))}
         </div>

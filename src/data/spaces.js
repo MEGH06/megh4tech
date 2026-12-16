@@ -18,3 +18,7 @@ export const SPACES = [
   { id: 'papers', kind: 'research', label: 'Research' },
   { id: 'mail', kind: 'mail', label: 'Say hello' },
 ];
+
+// The laptop's desktops. The terminal is not one of them: there it opens
+// from the menu bar as a window of its own. Phones keep it as an app.
+export const DESK = SPACES.filter((s) => s.kind !== 'terminal');
