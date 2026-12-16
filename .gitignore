@@ -54,3 +54,6 @@ megh4tech/
 !.env.example
 content.txt
 BRIEF.txt
+
+# Photos and posters waiting to be processed into public/life/board
+board-drop/

@@ -20,11 +20,11 @@ export const BOARDS = {
   football: {
     label: 'Football', color: '#ff6482', title: 'Leo Messi', line: 'Barça, always.',
     cards: [
-      { kind: 'photo', img: 'messi-wc', cap: 'World champion', sub: '2022' },
-      { kind: 'photo', img: 'remontada', cap: 'La Remontada', sub: '6–1, 2017' },
-      { kind: 'photo', img: 'flick', cap: 'Hansi Flick', sub: 'Barça' },
-      { kind: 'photo', img: 'msn', cap: 'MSN', sub: '2015' },
-      { kind: 'photo', img: 'miami', cap: 'Inter Miami', sub: '2023' },
+      { kind: 'photo', img: 'messi-trophy', cap: 'World champion, 2022' },
+      { kind: 'photo', img: 'messi-kiss', cap: 'Kissing the trophy' },
+      { kind: 'photo', img: 'messi-clasico', cap: 'Barça 5, Real Madrid 0' },
+      { kind: 'photo', img: 'messi-msn', cap: 'MSN' },
+      { kind: 'photo', img: 'messi-young', cap: 'The first goal' },
     ],
   },
 
@@ -42,37 +42,36 @@ export const BOARDS = {
   cricket: {
     label: 'Cricket', color: '#ff375f', title: 'Virat Kohli', line: 'King Kohli.',
     cards: [
-      { kind: 'photo', img: 'kohli-rcb', cap: 'IPL champions', sub: '2025' },
-      { kind: 'photo', img: 'kohli-2', cap: 'Melbourne', sub: '2022' },
-      { kind: 'photo', img: 'kohli-5', cap: 'Mohali', sub: '2016' },
-      { kind: 'photo', img: 'kohli-4', cap: '"60 overs of hell"', sub: "Lord's, 2021" },
-      { kind: 'photo', img: 'kohli-india', cap: '50th ODI hundred', sub: '2023' },
-      { kind: 'photo', img: 'kohli-3', cap: 'T20 World Cup', sub: '2024' },
-      { kind: 'photo', img: 'kohli-6', cap: 'Champions Trophy', sub: '2025' },
-      { kind: 'photo', img: 'chinnaswamy', cap: 'Chinnaswamy', sub: 'Bengaluru' },
+      { kind: 'photo', img: 'kohli-mohali', cap: 'Mohali 2016, 82 not out vs Australia' },
+      { kind: 'photo', img: 'kohli-melbourne', cap: 'Melbourne 2022 vs Pakistan' },
+      { kind: 'photo', img: 'kohli-tests', cap: 'Test hundred vs Australia' },
+      { kind: 'photo', img: 'kohli-rcb', cap: 'RCB, 2016' },
+      { kind: 'photo', img: 'kohli-ear', cap: 'Test cricket' },
     ],
   },
 
   swim: {
     label: 'Swimming', color: '#64d2ff', title: 'Michael Phelps', line: '23 golds.',
     cards: [
-      { kind: 'photo', img: 'phelps-race', cap: 'Butterfly', sub: '' },
-      { kind: 'photo', img: 'phelps-2', cap: 'Racing', sub: '' },
-      { kind: 'photo', img: 'phelps-medals', cap: 'The podium', sub: '' },
+      { kind: 'photo', img: 'phelps-medals', cap: '28 Olympic medals' },
+      { kind: 'photo', img: 'phelps-rio', cap: 'Butterfly, Rio 2016' },
+      { kind: 'photo', img: 'phelps-roar', cap: 'Beijing 2008' },
+      { kind: 'photo', img: 'phelps-under', cap: 'Butterfly' },
     ],
   },
 
   movies: {
     label: 'Movie geek', color: '#bf5af2', title: 'Movies and shows', line: 'On loop.',
     cards: [
-      { kind: 'photo', img: 'allu', cap: 'Main Hoon Lucky The Racer', sub: '' },
-      { kind: 'photo', img: 'holland', cap: 'No Way Home', sub: 'Brand New Day' },
-      { kind: 'photo', img: 'garfield', cap: 'The Amazing Spider-Man', sub: '' },
-      { kind: 'photo', img: 'htlag', cap: 'How to Lose a Guy in 10 Days', sub: '' },
-      { kind: 'photo', img: 'friends', cap: 'Friends', sub: '' },
-      { kind: 'photo', img: 'baker', cap: 'The Mentalist', sub: '' },
-      { kind: 'photo', img: 'samberg', cap: 'Brooklyn Nine-Nine', sub: '' },
-      { kind: 'photo', img: 'maguire', cap: 'Spider-Man', sub: '2002' },
+      { kind: 'photo', img: 'movie-lucky', cap: 'Main Hoon Lucky The Racer' },
+      { kind: 'photo', img: 'movie-ironman', cap: 'Iron Man' },
+      { kind: 'photo', img: 'movie-garfield', cap: 'The Amazing Spider-Man' },
+      { kind: 'photo', img: 'movie-b99', cap: 'Brooklyn Nine-Nine' },
+      { kind: 'photo', img: 'movie-mentalist', cap: 'The Mentalist' },
+      { kind: 'photo', img: 'poster-htlag', cap: 'How to Lose a Guy in 10 Days' },
+      { kind: 'photo', img: 'poster-tobey', cap: 'Spider-Man' },
+      { kind: 'photo', img: 'movie-interstellar', cap: 'Interstellar' },
+      { kind: 'photo', img: 'movie-endgame', cap: 'Avengers: Endgame' },
     ],
   },
 

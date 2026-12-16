@@ -114,6 +114,7 @@ export default function Site() {
               <a href={c.url} target="_blank" rel="noreferrer">{c.title}</a>, {c.by} ({c.licence}){i < a.length - 1 ? '; ' : '.'}
             </span>
           ))}
+          {Object.values(BOARD_PHOTOS).some((c) => !c.url) ? ' Film posters and match photos belong to their owners.' : null}
         </p>
       </footer>
       {palette ? <Palette onClose={() => setPalette(false)} /> : null}
