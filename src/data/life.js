@@ -3,10 +3,10 @@
  * desktop. Edit the words here: the widgets read them as they are.
  */
 export const LIFE = {
-  f1: { title: 'Formula 1', who: 'Lewis Hamilton', line: 'Ferrari, every race weekend' },
-  cricket: { title: 'Cricket', who: 'Virat Kohli', line: 'Fan, and I play too' },
-  football: { title: 'Football', who: 'Messi', line: 'Barça, always' },
-  swim: { title: 'Swimming', who: 'Michael Phelps', line: 'Fan, and in the pool' },
+  f1: { title: 'Formula 1', who: 'Lewis Hamilton', line: 'Forza Ferrari, every weekend' },
+  cricket: { title: 'Cricket', who: 'Virat Kohli', line: 'I follow only Kohli matches now :)' },
+  football: { title: 'Football', who: 'Messi', line: 'Visca el Barça, visca Catalunya' },
+  swim: { title: 'Swimming', who: 'Michael Phelps', line: 'My idol. Fan, and in the pool' },
   movies: { title: 'Movie geek', line: 'Marvel, Bollywood and South' },
   reels: ['Spider-Man', 'Iron Man', 'Bollywood', 'South', 'Marvel', 'Re-watch'],
   doom: { title: 'Doomscroller', line: 'Just one more reel' },
