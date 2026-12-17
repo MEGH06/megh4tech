@@ -1,5 +1,5 @@
 /**
- * Day (the blue morning) is the default; night is offered, and remembered.
+ * Night is the default; day (the blue morning) is offered, and remembered.
  *
  * index.html applies the stored choice before first paint (an inline script),
  * so there is no flash of the wrong theme. This module only toggles it.

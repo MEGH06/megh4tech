@@ -4,7 +4,8 @@ import { getTheme, toggleTheme } from '../../lib/theme';
 
 const LINKS = [
   { href: '#spaces', label: 'Projects' },
-  { href: '#journey', label: 'Journey' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#hackathons', label: 'Hackathons' },
   { href: '#open-source', label: 'Open source' },
   { href: '#research', label: 'Research' },
   { href: '#writing', label: 'Writing' },

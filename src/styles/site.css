@@ -592,7 +592,7 @@ html.js .project[data-reveal].in .shot { clip-path: inset(0 0 0 0 round 14px); }
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   margin: 0 0 48px;
   padding: 0;
   border: 1px solid var(--line);

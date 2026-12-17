@@ -112,7 +112,7 @@ export function Work() {
   const rest = sorted.slice(FEATURED);
 
   return (
-    <Section id="work" num="02" title="Selected work" note="Things I’ve built at hackathons, in research and on my own.">
+    <Section id="work" num="04" title="Selected work" note="Things I’ve built at hackathons, in research and on my own.">
       <ol className="work">
         {lead.map((p, i) => {
           const award = awardFor(p.title);
@@ -199,17 +199,12 @@ const monthOf = (s) => {
   return i < 0 ? 0 : i + 1;
 };
 
-/**
- * Four years in order: results, roles and the degree, grouped by year.
- *
- * Nothing new is said here — it is the record, the experience and the
- * education read as one timeline. RESULTS is ordered most recent first, so a
- * result with no date takes the year of the next dated result below it (the
- * earliest it can be), and shows no date of its own.
+/** Every hackathon, grouped by year, most recent first. RESULTS is ordered
+ * most recent first, so a result with no date takes the year of the next
+ * dated result below it (the earliest it can be) and shows no date of its own.
  */
-function buildJourney() {
+function buildHackathons() {
   const items = [];
-
   let carry = null;
   [...RESULTS].reverse().forEach((r) => {
     const y = yearOf(r.season);
@@ -225,69 +220,52 @@ function buildJourney() {
       badge: r.result,
       win: r.result === 'Winner',
       sub: r.project,
-      // No write-up here: the project carries it under Work, so the timeline
-      // stays a list you can read in one pass.
     });
   });
-
-  ROLES.forEach((r) => {
-    const y = yearOf(r.period);
-    items.push({
-      key: `role-${r.id}`,
-      year: y ?? 'along',
-      month: monthOf(r.period),
-      date: r.period ? r.period.replace(/\s*[—–]\s*/, ' – ').replace(/ \d{4}(?= –)/, '') : null,
-      kind: r.kind,
-      title: r.org ? `${r.title}, ${r.org}` : r.title,
-      body: r.detail,
-      tags: r.skills,
-      live: /present/i.test(r.period ?? ''),
-    });
-  });
-
-  items.push({
-    key: 'startups',
-    year: 'along',
-    month: 13, // first in its group
-    date: null,
-    kind: 'Startups',
-    title: `Engineer at ${STARTUP_COUNT} startups`,
-    sub: STARTUP_WORK.join(' · '),
-    body: STARTUPS.length ? STARTUPS.map((x) => x.name).join(', ') : null,
-  });
-
-  const degree = LADDER.find((r) => r.current);
-  if (degree) {
-    const [start, end] = String(degree.season).split(/[–-]/).map(Number);
-    if (start) {
-      items.push({
-        key: 'edu-start', year: start, month: 0, date: null, kind: 'Education',
-        title: `Started at ${degree.institution}`, sub: degree.qualification,
-      });
-    }
-    if (end) {
-      items.push({
-        key: 'edu-end', year: end, month: 0, date: null, kind: 'Education',
-        title: `Graduating, ${degree.institution}`, sub: `${degree.qualification} · ${degree.score} ${degree.unit}`,
-      });
-    }
-  }
-
   const groups = new Map();
   items.forEach((it) => {
     if (!groups.has(it.year)) groups.set(it.year, []);
     groups.get(it.year).push(it);
   });
   return [...groups.entries()]
-    .sort(([a], [b]) => (a === 'along' ? 1 : b === 'along' ? -1 : b - a))
+    .sort(([a], [b]) => b - a)
     .map(([year, list]) => [year, list.sort((a, b) => b.month - a.month)]);
+}
+
+/** One entry of a timeline: date or kind on the left, the rest beside it. */
+function Event({ it }) {
+  return (
+    <li className="event">
+      <span className="event-date">{it.date ?? it.kind}</span>
+      <div>
+        <div className="event-head">
+          <span className="event-title">{it.title}</span>
+          {it.badge ? <span className={`badge ${it.win ? 'badge-win' : ''}`}>{it.badge}</span> : null}
+          {it.live ? <span className="badge badge-live">Current</span> : null}
+        </div>
+        {it.venue || it.sub ? (
+          <div className="event-sub">{[it.sub, it.venue].filter(Boolean).join(' · ')}</div>
+        ) : null}
+        {it.date ? <div className="event-kind">{it.kind}</div> : null}
+        {it.body ? (
+          <details className="more">
+            <summary>Details</summary>
+            <div className="more-body">
+              <p>{it.body}</p>
+              {it.tags?.length ? <ul className="tags">{it.tags.map((t) => <li key={t}>{t}</li>)}</ul> : null}
+            </div>
+          </details>
+        ) : null}
+      </div>
+    </li>
+  );
 }
 
 const JOURNEY_LEAD = 5;
 
 export function Journey() {
   const [all, setAll] = useState(false);
-  const full = buildJourney();
+  const full = buildHackathons();
   const total = full.reduce((n, [, list]) => n + list.length, 0);
   // The most recent few, unless asked for everything: count how many come
   // before each year, and take what is left of the budget.
@@ -297,57 +275,69 @@ export function Journey() {
     .map(([y, list], i) => [y, list.slice(0, Math.max(0, limit - before[i]))])
     .filter(([, list]) => list.length);
   return (
-    <Section id="journey" num="03" title="Journey" note="Startups, hackathons, research, mentoring and the degree, in order.">
+    <Section id="hackathons" num="05" title="Hackathon journey" note="Every hackathon, most recent first.">
       <dl className="stats">
-        {SUMMARY.map((s) => (
+        {SUMMARY.filter((s) => s.label !== 'People guided').map((s) => (
           <div className="stat" key={s.label}>
             <dd><CountUp value={s.value} /></dd>
             <dt>{s.label}</dt>
           </div>
         ))}
-        <div className="stat">
-          <dd><CountUp value={STARTUP_COUNT} /></dd>
-          <dt>Startups</dt>
-        </div>
       </dl>
-
       {years.map(([year, list]) => (
         <div className="year" key={year}>
-          <div className="year-label">{year === 'along' ? 'Ongoing' : year}</div>
-          <ul className="year-items">
-            {list.map((it) => (
-              <li className="event" key={it.key}>
-                <span className="event-date">{it.date ?? it.kind}</span>
-                <div>
-                  <div className="event-head">
-                    <span className="event-title">{it.title}</span>
-                    {it.badge ? <span className={`badge ${it.win ? 'badge-win' : ''}`}>{it.badge}</span> : null}
-                    {it.live ? <span className="badge badge-live">Current</span> : null}
-                  </div>
-                  {it.venue || it.sub ? (
-                    <div className="event-sub">
-                      {[it.sub, it.venue].filter(Boolean).join(' · ')}
-                    </div>
-                  ) : null}
-                  {it.date ? <div className="event-kind">{it.kind}</div> : null}
-                  {it.body ? (
-                    <details className="more">
-                      <summary>Details</summary>
-                      <div className="more-body">
-                        <p>{it.body}</p>
-                        {it.tags?.length ? <ul className="tags">{it.tags.map((t) => <li key={t}>{t}</li>)}</ul> : null}
-                      </div>
-                    </details>
-                  ) : null}
-                </div>
-              </li>
-            ))}
-          </ul>
+          <div className="year-label">{year}</div>
+          <ul className="year-items">{list.map((it) => <Event it={it} key={it.key} />)}</ul>
         </div>
       ))}
       {total > JOURNEY_LEAD ? (
-        <More open={all} onToggle={() => setAll((v) => !v)} count={total} what="entries" />
+        <More open={all} onToggle={() => setAll((v) => !v)} count={total} what="hackathons" />
       ) : null}
+    </Section>
+  );
+}
+
+/* --- Experience ----------------------------------------------------------- */
+
+/**
+ * The work, as distinct from what was won: startups first, then each role in
+ * ROLES (data/paddock.js), ongoing ones before finished ones. A new role is a
+ * new entry in ROLES; nothing here changes.
+ */
+function buildExperience() {
+  const roles = ROLES.map((r) => ({
+    key: `role-${r.id}`,
+    date: r.period ? r.period.replace(/\s*[—–]\s*/, ' – ').replace(/ \d{4}(?= –)/, '') : null,
+    kind: r.kind,
+    title: r.org ? `${r.title}, ${r.org}` : r.title,
+    body: r.detail,
+    tags: r.skills,
+    live: /present/i.test(r.period ?? ''),
+    order: /present/i.test(r.period ?? '') ? 2 : r.period ? 1 : 0,
+  }));
+  return [
+    {
+      key: 'startups',
+      date: null,
+      kind: 'Startups',
+      title: `Engineer at ${STARTUP_COUNT} startups`,
+      sub: STARTUP_WORK.join(' · '),
+      body: STARTUPS.length ? STARTUPS.map((x) => x.name).join(', ') : null,
+      live: true,
+    },
+    ...roles.sort((a, b) => b.order - a.order),
+  ];
+}
+
+export function Experience() {
+  const list = buildExperience();
+  return (
+    <Section id="experience" num="03" title="Experience">
+      <dl className="stats">
+        <div className="stat"><dd><CountUp value={STARTUP_COUNT} /></dd><dt>Startups</dt></div>
+        <div className="stat"><dd><CountUp value={SUMMARY.find((x) => x.label === 'People guided')?.value} /></dd><dt>People guided</dt></div>
+      </dl>
+      <ul className="year-items">{list.map((it) => <Event it={it} key={it.key} />)}</ul>
     </Section>
   );
 }
@@ -367,7 +357,7 @@ export function OpenSource() {
   const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
 
   return (
-    <Section id="open-source" num="04" title="Open source" note="Actively contributing, mostly to RAG, agent and LLM infrastructure.">
+    <Section id="open-source" num="06" title="Open source" note="Actively contributing, mostly to RAG, agent and LLM infrastructure.">
       <p className="contact-lead" style={{ fontSize: 'clamp(1.5rem, 3vw, 2.125rem)' }}>
         {OSS.length} pull requests merged into {list}.
       </p>
@@ -404,7 +394,7 @@ export function OpenSource() {
 
 export function Research() {
   return (
-    <Section id="research" num="05" title="Research">
+    <Section id="research" num="07" title="Research">
       <ul className="rows research">
         {RESEARCH.map((r) => (
           <li className="row" key={r.id}>
@@ -429,7 +419,7 @@ const fmtDate = (iso) => new Date(`${iso}T00:00:00`).toLocaleDateString('en-GB',
 
 export function Writing({ medium }) {
   return (
-    <Section id="writing" num="06" title="Writing" note="Explainers on the things I work on.">
+    <Section id="writing" num="08" title="Writing" note="Explainers on the things I work on.">
       {POSTS.length ? (
         <ul className="posts">
           {POSTS.map((p) => (
@@ -460,7 +450,7 @@ export function Writing({ medium }) {
 
 export function Education() {
   return (
-    <Section id="education" num="07" title="Education">
+    <Section id="education" num="02" title="Education">
       <ul className="rows">
         {[...LADDER].reverse().map((r) => (
           <li className="row edu-row" key={r.id}>
@@ -489,7 +479,7 @@ export function Skills() {
   const [all, setAll] = useState(false);
   const shown = all ? GROUPS : GROUPS.slice(0, SKILL_LEAD);
   return (
-    <Section id="skills" num="08" title="Skills">
+    <Section id="skills" num="09" title="Skills">
       <dl className="skills">
         {shown.map((g) => (
           <div className="skill-row" key={g.id}>

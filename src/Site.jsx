@@ -9,7 +9,7 @@ import TerminalWindow from './components/os/TerminalWindow';
 import Palette from './components/Palette';
 import Contact from './components/Contact';
 import {
-  About, Work, Journey, OpenSource, Research, Writing, Education, Skills,
+  About, Education, Experience, Work, Journey, OpenSource, Research, Writing, Skills,
 } from './components/Sections';
 import { CONTACT } from './data/contact';
 import { DESK } from './data/spaces';
@@ -120,12 +120,13 @@ export default function Site() {
       <div className="page-wall" aria-hidden="true"><Wallpaper className="page-wall-c" still /></div>
       <main id="main">
         <About />
+        <Education />
+        <Experience />
         <Work />
         <Journey />
         <OpenSource />
         <Research />
         <Writing medium={CONTACT.medium} />
-        <Education />
         <Skills />
         <Contact />
       </main>

@@ -21,7 +21,7 @@ function buildIndex() {
     group: 'Projects', id: `p-${p.id}`, label: p.title, hint: p.field, target: `p-${p.id}`, flash: true,
   }));
   RESULTS.filter((r) => r.project).forEach((r) => out.push({
-    group: 'Hackathons', id: `r-${r.round}`, label: r.event, hint: `${r.result}, ${r.project}`, target: 'journey',
+    group: 'Hackathons', id: `r-${r.round}`, label: r.event, hint: `${r.result}, ${r.project}`, target: 'hackathons',
   }));
   out.push({ group: 'Links', id: 'mail', label: 'Email', hint: CONTACT.email, href: `mailto:${CONTACT.email}` });
   out.push({ group: 'Links', id: 'gh', label: 'GitHub', hint: 'github.com/MEGH06', href: CONTACT.github });

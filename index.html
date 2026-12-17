@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 
 <head>
   <meta charset="UTF-8" />
@@ -55,23 +55,23 @@
   <meta name="twitter:image:alt" content="Megh Dave, AI/ML and full stack engineer, Mumbai" />
 
   <!-- Theme Color for Mobile Browsers -->
-  <meta name="theme-color" content="#f4f4f5" />
+  <meta name="theme-color" content="#0e0e10" />
   <meta name="msapplication-TileColor" content="#f4f4f5" />
 
   <!-- Apply the stored theme before first paint, so there is no flash of the
-       wrong one. Day (the blue morning) is the default; night is remembered once chosen. -->
+       wrong one. Night is the default; day (the blue morning) is remembered once chosen. -->
   <script>
     document.documentElement.classList.add('js');
     try {
-      if (localStorage.getItem('m4t.theme') === 'dark') {
-        document.documentElement.setAttribute('data-theme', 'dark');
-        document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0e0e10');
+      if (localStorage.getItem('m4t.theme') === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f4f4f5');
       }
     } catch (e) {}
   </script>
   <style>
-    html, body { background: #f4f4f5; }
-    html[data-theme='dark'], html[data-theme='dark'] body { background: #0e0e10; }
+    html, body { background: #0e0e10; }
+    html[data-theme='light'], html[data-theme='light'] body { background: #f4f4f5; }
   </style>
 
   <!-- Standalone web-app hints. The apple-prefixed form alone is deprecated

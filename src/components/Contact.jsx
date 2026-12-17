@@ -75,7 +75,7 @@ function Enquiry() {
 export default function Contact() {
   const [allServices, setAllServices] = useState(false);
   return (
-    <Section id="contact" num="09" title="Contact">
+    <Section id="contact" num="10" title="Contact">
       <p className="contact-lead">Building something with AI? Let’s talk.</p>
       <a className="link contact-mail" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
 
