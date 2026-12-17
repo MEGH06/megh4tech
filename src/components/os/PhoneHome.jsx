@@ -10,7 +10,7 @@ import Board from './Board';
 import { hasBoard } from '../../data/boards';
 import { BOARD_PHOTOS } from '../../data/boardPhotos';
 import {
-  Widget, PhotoWidget, WinsWidget, NowWidget, ScreenTime, Clock,
+  Widget, PhotoWidget, WinsWidget, NowWidget, LovedApps, Clock,
 } from './Widgets';
 
 /**
@@ -192,7 +192,7 @@ export default function PhoneHome({ onOpenPalette }) {
         </section>
         <section className="ios-page" aria-label="Home screen, page 3">
           <div className="ios-widgets">
-            <Widget id="doom" k={0} onOpen={openBoard}><ScreenTime /></Widget>
+            <Widget id="doom" k={0}><LovedApps /></Widget>
             <Widget id="clock" k={1} onOpen={openBoard}><Clock /></Widget>
             <Widget id="now" wide k={2}><NowWidget /></Widget>
             {board ? <Board id={board.id} origin={board.origin} onClose={() => setBoard(null)} /> : null}

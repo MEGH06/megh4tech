@@ -1038,12 +1038,19 @@ textarea.input { height: auto; padding: 10px 12px; resize: vertical; min-height:
 .wg-now p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
 .wg-now .muted { font-size: 13px; font-weight: 500; opacity: 0.62; }
 
+.wg-apps { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 8px; place-items: center; margin: 8px 0 0; padding: 0; list-style: none; }
+.wg-app { height: 100%; max-height: 46px; aspect-ratio: 1; display: grid; place-items: center; border-radius: 26%; box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.18), 0 4px 10px -4px rgba(0, 0, 0, 0.5); }
+.wg-app svg { width: 70%; height: 70%; }
+.ios .wg-app { max-height: 64px; }
+
 /* Small widgets (smaller laptop screens, Windows display scaling; sizes are
    the space inside the padding): the
    text tightens so nothing is cut off, and on the smallest the Now widget
    keeps its headline only. */
 .widget-in { container-type: size; }
 @container (max-height: 111px) {
+  .wg-label { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wg-apps { gap: 6px; margin-top: 6px; }
   .wg-big { font-size: 40px; }
   .wg-sub { font-size: 11px; }
   .wg-sub b { font-size: 12.5px; }
@@ -1053,6 +1060,7 @@ textarea.input { height: auto; padding: 10px 12px; resize: vertical; min-height:
   .wg-st { font-size: 19px; }
 }
 @container (max-height: 95px) {
+  .wg-label { font-size: 10.5px; }
   .wg-now .muted { display: none; }
   .wg-col { margin: -2px -2px -3px; }
   .wg-big { font-size: 30px; }

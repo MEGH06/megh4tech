@@ -3,7 +3,6 @@ import { LIFE } from '../../data/life';
 import { PHOTOS } from '../../data/credits';
 import { SUMMARY } from '../../data/results';
 import { STARTUP_COUNT } from '../../data/startups';
-import { SCREEN_WEEK } from '../../data/boards';
 
 /**
  * The widgets, designed the way Apple's own are. The things Megh loves are
@@ -57,18 +56,41 @@ export function NowWidget() {
   );
 }
 
-const AVG = SCREEN_WEEK.reduce((s, [, h]) => s + h, 0) / SCREEN_WEEK.length;
+/** The apps Megh opens most, as their icons. */
+const APPS = [
+  {
+    name: 'Instagram',
+    bg: 'linear-gradient(45deg, #feda75, #fa7e1e 30%, #d62976 60%, #962fbf 80%, #4f5bd5)',
+    glyph: <><rect x="5" y="5" width="14" height="14" rx="4.2" fill="none" stroke="#fff" strokeWidth="1.9" /><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" strokeWidth="1.9" /><circle cx="16.2" cy="7.8" r="1.1" fill="#fff" /></>,
+  },
+  {
+    name: 'Reddit',
+    bg: '#ff4500',
+    glyph: <><circle cx="16.4" cy="5.9" r="1.4" fill="#fff" /><path d="M12 9.6l1-4.2 3.3.6" fill="none" stroke="#fff" strokeWidth="1.1" strokeLinecap="round" /><circle cx="6.4" cy="11.2" r="1.7" fill="#fff" /><circle cx="17.6" cy="11.2" r="1.7" fill="#fff" /><ellipse cx="12" cy="14.2" rx="6.6" ry="4.7" fill="#fff" /><circle cx="9.6" cy="13.6" r="1.1" fill="#ff4500" /><circle cx="14.4" cy="13.6" r="1.1" fill="#ff4500" /><path d="M9.6 16.3q2.4 1.5 4.8 0" fill="none" stroke="#ff4500" strokeWidth="1" strokeLinecap="round" /></>,
+  },
+  {
+    name: 'X',
+    bg: '#000',
+    glyph: <><path d="M5.2 4.8h3.6l10 14.4h-3.6z" fill="#fff" /><path d="M18.3 4.8h1.5l-6.2 7.1-.8-1.1zM5.7 19.2H4.2l6.4-7.3.8 1.1z" fill="#fff" /></>,
+  },
+  {
+    name: 'YouTube Music',
+    bg: '#0f0f0f',
+    glyph: <><circle cx="12" cy="12" r="8.6" fill="#ff0033" /><circle cx="12" cy="12" r="4.9" fill="none" stroke="#fff" strokeWidth="1.3" /><path d="M10.7 9.7v4.6l3.9-2.3z" fill="#fff" /></>,
+  },
+];
 
-export function ScreenTime() {
-  const L = LIFE.doom;
+export function LovedApps() {
   return (
     <div className="wg-col">
-      <Label color="var(--wg-blue)">Screen Time</Label>
-      <div className="wg-st">{Math.floor(AVG)}h {Math.round((AVG % 1) * 60)}m</div>
-      <div className="wg-bars" aria-hidden="true">
-        {SCREEN_WEEK.map(([, h], i) => <i key={i} style={{ '--h': h / 8, '--k': i }} />)}
-      </div>
-      <div className="wg-sub"><span>{L.line}</span></div>
+      <Label color="var(--wg-blue)">Most loved apps</Label>
+      <ul className="wg-apps" aria-label={APPS.map((a) => a.name).join(', ')}>
+        {APPS.map((a) => (
+          <li key={a.name} className="wg-app" style={{ background: a.bg }} title={a.name}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">{a.glyph}</svg>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -144,7 +166,7 @@ export default function Widgets({ onOpen, onWins }) {
       <Widget id="cricket" photo k={3} onOpen={onOpen}><PhotoWidget id="cricket" src="/life/cricket.webp" color="#ff375f" /></Widget>
       <Widget id="football" photo k={4} onOpen={onOpen}><PhotoWidget id="football" src="/life/football.webp" color="#ff6482" /></Widget>
       <Widget id="movies" wide photo k={5} onOpen={onOpen}><PhotoWidget id="movies" src="/life/movies.webp" color="#bf5af2" /></Widget>
-      <Widget id="doom" k={6} onOpen={onOpen}><ScreenTime /></Widget>
+      <Widget id="doom" k={6}><LovedApps /></Widget>
       <Widget id="clock" k={7} onOpen={onOpen}><Clock /></Widget>
       <Widget id="now" wide k={8}><NowWidget /></Widget>
     </div>
