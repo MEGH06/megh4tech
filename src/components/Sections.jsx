@@ -304,8 +304,11 @@ export function Journey() {
  * ROLES (data/paddock.js), ongoing ones before finished ones. A new role is a
  * new entry in ROLES; nothing here changes.
  */
+// Which roles Experience shows for now. The rest stay in ROLES for later.
+const SHOWN_ROLES = ['stint'];
+
 function buildExperience() {
-  const roles = ROLES.map((r) => ({
+  const roles = ROLES.filter((r) => SHOWN_ROLES.includes(r.id)).map((r) => ({
     key: `role-${r.id}`,
     date: r.period ? r.period.replace(/\s*[—–]\s*/, ' – ').replace(/ \d{4}(?= –)/, '') : null,
     kind: r.kind,

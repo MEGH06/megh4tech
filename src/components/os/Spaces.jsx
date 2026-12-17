@@ -346,7 +346,14 @@ export default function Spaces({ index, setIndex }) {
       if (!desk) return;
       window.clearTimeout(quiet);
       quiet = window.setTimeout(end, 180);
-      sx = sx * 0.8 + e.deltaX; sy = sy * 0.8 + e.deltaY;
+      // Firefox on Windows reports a mouse wheel in lines (or pages), not
+      // pixels; bring every wheel to pixels so a notch counts the same.
+      const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? t.clientWidth : 1;
+      // A plain mouse has no sideways wheel: Shift + wheel is how Windows
+      // scrolls sideways, and some browsers still report it as vertical.
+      const swap = e.shiftKey && !e.deltaX;
+      const dx = (swap ? e.deltaY : e.deltaX) * unit; const dy = swap ? 0 : e.deltaY * unit;
+      sx = sx * 0.8 + dx; sy = sy * 0.8 + dy;
       if (mode === null) {
         if (Math.abs(sx) + Math.abs(sy) < 6) return;
         mode = Math.abs(sx) >= 0.55 * Math.abs(sy) ? 'x' : 'y';
@@ -357,7 +364,7 @@ export default function Spaces({ index, setIndex }) {
       e.preventDefault();
       e.stopPropagation();
       if (locked) return;
-      acc += e.deltaX;
+      acc += dx;
       const w = t.clientWidth;
       const edge = (acc < 0 && idx.current === 0) || (acc > 0 && idx.current === last);
       const pull = edge ? -Math.sign(acc) * Math.min(80, Math.abs(acc) * 0.25) : -acc;

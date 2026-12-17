@@ -34,6 +34,9 @@ const Prompt = () => (
   </svg>
 );
 
+// Shortcut names as this computer writes them: ⌘ on a Mac, Ctrl elsewhere.
+const MAC = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/i.test(navigator.userAgentData?.platform || navigator.platform || '');
+
 const clock = (d) => `${d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}  ${d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`;
 
 /** The menu bar: white and outlined by day, dark by night, always on top. */
@@ -59,11 +62,11 @@ export default function MenuBar({ onOpenPalette, onTerminal, terminal = false })
       </ul>
       <div className="mb-right">
         {onTerminal ? (
-          <button type="button" className={`mb-btn mb-term${terminal ? ' on' : ''}`} onClick={onTerminal} aria-pressed={terminal} aria-label="Terminal (⌃`)">
+          <button type="button" className={`mb-btn mb-term${terminal ? ' on' : ''}`} onClick={onTerminal} aria-pressed={terminal} aria-label={`Terminal (${MAC ? '⌃' : 'Ctrl+'}\`)`}>
             <Prompt /><span>Terminal</span>
           </button>
         ) : null}
-        <button type="button" className="mb-btn" onClick={onOpenPalette} aria-label="Search and menu (⌘K)"><Search /></button>
+        <button type="button" className="mb-btn" onClick={onOpenPalette} aria-label={`Search and menu (${MAC ? '⌘K' : 'Ctrl+K'})`}><Search /></button>
         <button type="button" className="mb-btn" onClick={toggleTheme} aria-label={`Switch to ${theme === 'dark' ? 'day' : 'night'}`}>
           {theme === 'dark' ? <Sun /> : <Moon />}
         </button>
