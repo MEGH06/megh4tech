@@ -329,15 +329,24 @@ function buildExperience() {
   ];
 }
 
-export function Experience() {
+/** The figures and the list; also what the Experience app shows on a phone. */
+export function ExperienceList() {
   const list = buildExperience();
   return (
-    <Section id="experience" num="03" title="Experience">
+    <>
       <dl className="stats">
         <div className="stat"><dd><CountUp value={STARTUP_COUNT} /></dd><dt>Startups</dt></div>
         <div className="stat"><dd><CountUp value={SUMMARY.find((x) => x.label === 'People guided')?.value} /></dd><dt>People guided</dt></div>
       </dl>
       <ul className="year-items">{list.map((it) => <Event it={it} key={it.key} />)}</ul>
+    </>
+  );
+}
+
+export function Experience() {
+  return (
+    <Section id="experience" num="03" title="Experience">
+      <ExperienceList />
     </Section>
   );
 }

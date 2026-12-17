@@ -5,6 +5,7 @@ import { SPACES, RANKED } from '../../data/spaces';
 import { toggleTheme } from '../../lib/theme';
 import Wallpaper from './Wallpaper';
 import { SpaceBody } from './Spaces';
+import { ExperienceList } from '../Sections';
 import Board from './Board';
 import { hasBoard } from '../../data/boards';
 import { BOARD_PHOTOS } from '../../data/boardPhotos';
@@ -28,6 +29,7 @@ const G = {
   litagent: <><path d="M5 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H5zM19 5h-6" /><path d="M19 5v12h-6" /></>,
   all: <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />,
   terminal: <><path d="M6 8l4 4-4 4" /><path d="M12 16h6" /></>,
+  experience: <><rect x="3" y="7" width="18" height="13" rx="2.5" /><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 13h18" /></>,
   wins: <><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6" /></>,
   oss: <><circle cx="7" cy="6" r="2" /><circle cx="7" cy="18" r="2" /><circle cx="17" cy="9" r="2" /><path d="M7 8v8M17 11c0 3-4 3-8 5" /></>,
   papers: <><path d="M7 3h7l4 4v14H7z" /><path d="M14 3v4h4M10 12h5M10 16h5" /></>,
@@ -42,12 +44,12 @@ const G = {
 
 const TINT = {
   forge: '#ff9f0a', fincognia: '#30d158', lawtune: '#ffd60a', litagent: '#64d2ff', all: '#0a84ff',
-  terminal: '#e5e5ea', wins: '#ffd60a', oss: '#bf5af2', papers: '#ff6482', mail: '#0a84ff',
+  terminal: '#e5e5ea', experience: '#c8a27a', wins: '#ffd60a', oss: '#bf5af2', papers: '#ff6482', mail: '#0a84ff',
   phone: '#30d158', linkedin: '#64a8ff', github: '#e5e5ea', writing: '#ff9f0a', search: '#e5e5ea', settings: '#aeaeb2',
 };
 
 const LABEL = {
-  all: 'Projects', terminal: 'Terminal', wins: 'Wins', oss: 'GitHub', papers: 'Research', mail: 'Mail',
+  all: 'Projects', terminal: 'Terminal', experience: 'Experience', wins: 'Wins', oss: 'GitHub', papers: 'Research', mail: 'Mail',
   phone: 'Phone', linkedin: 'LinkedIn', github: 'GitHub', writing: 'Writing', search: 'Search', settings: 'Settings',
 };
 
@@ -121,6 +123,7 @@ function Sheet({ app, origin, onClose, goTo }) {
         </header>
         <div className="ios-sheet-body">
           {space ? <div className="space active"><div className="space-in"><SpaceBody s={space} drag={false} goTo={goTo} /></div></div> : null}
+          {app === 'experience' ? <div className="ios-exp"><ExperienceList /></div> : null}
         </div>
       </div>
       <button type="button" className="ios-homebar" aria-label="Go home" onPointerDown={onBarDown} onPointerUp={onBarUp} onClick={() => setPhase('closing')}><span /></button>
@@ -176,7 +179,7 @@ export default function PhoneHome({ onOpenPalette }) {
           </div>
           <div className="ios-grid">
             {projects.map((id) => <App key={id} id={id} label={label(id)} onOpen={openApp} />)}
-            {['all', 'terminal', 'oss', 'papers'].map((id) => <App key={id} id={id} label={label(id)} onOpen={openApp} />)}
+            {['all', 'experience', 'oss', 'papers'].map((id) => <App key={id} id={id} label={label(id)} onOpen={openApp} />)}
           </div>
         </section>
         <section className="ios-page" aria-label="Home screen, page 2">
@@ -195,7 +198,7 @@ export default function PhoneHome({ onOpenPalette }) {
             {board ? <Board id={board.id} origin={board.origin} onClose={() => setBoard(null)} /> : null}
           </div>
           <div className="ios-grid">
-            <App id="wins" label="Wins" onOpen={openApp} />
+            <App id="terminal" label="Terminal" onOpen={openApp} />
             <App id="writing" label="Writing" href={CONTACT.medium} />
             <App id="search" label="Search" onOpen={openApp} />
             <App id="settings" label="Settings" onOpen={openApp} />

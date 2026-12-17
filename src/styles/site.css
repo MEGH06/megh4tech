@@ -1524,6 +1524,8 @@ a.safari-url:hover { border-color: var(--win-mute); }
 .ios-back svg { width: 22px; height: 22px; }
 .ios-sheet-head h2 { margin: 4px 0 2px; font: 700 32px/1.1 var(--system); letter-spacing: -0.02em; }
 .ios-sheet-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px 0 64px; -webkit-overflow-scrolling: touch; }
+.ios-exp { padding: 4px 20px 24px; color: var(--ink); }
+.ios-exp .stats { margin-bottom: 24px; }
 .ios-sheet .space { padding: 0 14px; }
 .ios-sheet .lights { display: none; }
 .ios-sheet .mac-window { border-radius: 18px; box-shadow: none; border: 1px solid var(--win-line); }
